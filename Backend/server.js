@@ -16,9 +16,9 @@ let students=[
     },
 ];
 const server=http.createServer((req,res)=>{
-    //serve frontend files
-    //index.html
-    if(req.url==='/' && req.method==='GET'){
+     if(req.url==='/' && req.method==='GET'){
+        //serve frontend files
+          //index.html
         fs.readFile(
             path.join(__dirname, "../Frontend/index.html"),
             (err,data)=>{
@@ -40,10 +40,10 @@ const server=http.createServer((req,res)=>{
              (err,data)=>{
                 if(err){
                     res.statusCode=500;
-                    res.end("Error reading index.html");
+                    res.end("Error reading style.css");
                     return;
                 }
-                res.setHeader("Content-Type","text/html");
+                res.setHeader("Content-Type","text/css");
                 res.end(data);
             }
         );
@@ -57,19 +57,21 @@ const server=http.createServer((req,res)=>{
              (err,data)=>{
                 if(err){
                     res.statusCode=500;
-                    res.end("Error reading index.html");
+                    res.end("Error reading script.js");
                     return;
                 }
-                res.setHeader("Content-Type","text/html");
+                res.setHeader("Content-Type","text/javascript");
                 res.end(data);
             }
         );
         return; 
     }
+
+    
     res.setHeader("Content-Type","application/json");
     //get-get all students
     if(req.url==='/getStudents' && req.method==="GET"){
-        res.statusCode=200; //HTTP status code 200 means the request was successful.
+        res.statusCode=200; //HTTP status code 200 means the request was Successful.
         res.end(JSON.stringify({
             message:"Students data fetched successfully",
             students:students
@@ -82,7 +84,7 @@ const server=http.createServer((req,res)=>{
         console.log(id);
         const student=students.find((student)=>student.id===id);
         if(!student){
-            res.statusCode=404;
+            res.statusCode=404;//rejected
             res.end(JSON.stringify({
                 message:"student not found"
             }));
@@ -108,7 +110,7 @@ else if(req.url==='/addStudent' && req.method==="POST"){
             age:newStudent.age,
             course:newStudent.course
         };
-        student.push(student);
+        students.push(student);
         res.statusCode=201;
         res.end(JSON.stringify({
             message:"student added Successfully",
